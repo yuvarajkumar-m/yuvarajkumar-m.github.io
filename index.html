@@ -190,6 +190,39 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 .flow div{padding:10px 18px;border-radius:999px;border:1px solid var(--ln);background:rgba(5,3,4,.45);font-size:.9rem;font-weight:500}
 .flow div:last-child{background:linear-gradient(135deg,var(--o1),var(--o2));border-color:transparent}
 .flow i{font-style:normal;color:var(--o3)}
+/* YUBIX demo: base styles = finished state (shown when motion is off); .go runs an 8s loop */
+.dw{position:relative;margin-top:22px;max-width:640px;border:1px solid var(--ln);border-radius:14px;background:rgba(5,3,4,.72);overflow:hidden}
+.dt{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--ln);font-size:.7rem;color:var(--mu)}.dt i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}.dt span{margin-left:6px}
+.rb{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--ln);font-size:.72rem;color:var(--mu)}.rb span{padding:3px 9px;border-radius:6px}.rb .yx{margin-left:auto;font-weight:700;background:var(--o1);color:#000}
+.dp{padding:14px 16px 16px}
+.db{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--o1);background:rgba(255,106,43,.15);font-size:.82rem;font-weight:500}
+.pb{height:6px;margin:12px 0;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.pb b{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--o2),var(--o3))}
+.lg{list-style:none;margin:0;padding:0;font-size:.8rem;color:var(--mu)}.lg li::before{content:"✓  ";color:#34c759}
+.dok{position:absolute;right:14px;bottom:14px;padding:4px 10px;border-radius:999px;background:#34c759;color:#000;font-size:.72rem;font-weight:700}
+.cur{position:absolute;left:80px;top:100px;width:16px;height:20px;opacity:0;background:#fff;clip-path:polygon(0 0,0 78%,24% 60%,42% 100%,56% 94%,39% 56%,72% 56%);filter:drop-shadow(0 1px 2px #000)}
+.auto .flow div{background:rgba(5,3,4,.45);color:#fff}.auto .flow div:last-child{background:var(--o1);color:#000}
+.dcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--ln)}.dcta p{margin:0;color:var(--tx)}
+.go .cur{animation:dcur 8s infinite}.go .yx{animation:dyx 8s infinite}.go .db{animation:dbt 8s infinite}.go .pb b{animation:dpb 8s ease-in-out infinite}.go .dok{animation:dok 8s infinite}
+.go .lg li:nth-child(1){animation:dl1 8s infinite}.go .lg li:nth-child(2){animation:dl2 8s infinite}.go .lg li:nth-child(3){animation:dl3 8s infinite}
+.go .flow div:nth-of-type(1){animation:fl1 8s infinite}.go .flow div:nth-of-type(2){animation:fl2 8s infinite}.go .flow div:nth-of-type(3){animation:fl3 8s infinite}
+@keyframes dcur{0%{opacity:0;left:70%;top:88%}5%{opacity:1;left:70%;top:88%}15%,20%{left:calc(100% - 38px);top:50px;transform:none}17%{transform:scale(.8)}30%,34%{left:80px;top:100px;transform:none}35.5%{transform:scale(.8)}38%{transform:none}70%{opacity:1;left:80px;top:100px}80%,100%{opacity:0;left:70%;top:88%}}
+@keyframes dyx{0%,17%{background:transparent;color:var(--mu)}19%,100%{background:var(--o1);color:#000}}
+@keyframes dbt{0%,34%,38%,100%{transform:none;background:rgba(255,106,43,.15)}35.5%{transform:scale(.93);background:var(--o1)}}
+@keyframes dpb{0%,36%{width:0}62%,100%{width:100%}}
+@keyframes dl1{0%,42%{opacity:0;transform:translateX(-6px)}46%,100%{opacity:1;transform:none}}
+@keyframes dl2{0%,49%{opacity:0;transform:translateX(-6px)}53%,100%{opacity:1;transform:none}}
+@keyframes dl3{0%,56%{opacity:0;transform:translateX(-6px)}60%,100%{opacity:1;transform:none}}
+@keyframes dok{0%,62%{opacity:0;transform:scale(.6)}66%,100%{opacity:1;transform:none}}
+@keyframes fl1{0%,31%{background:var(--o1);color:#000}33%,100%{background:rgba(5,3,4,.45);color:#fff}}
+@keyframes fl2{0%,32%,64%,100%{background:rgba(5,3,4,.45);color:#fff}34%,62%{background:var(--o1);color:#000}}
+@keyframes fl3{0%,63%{background:rgba(5,3,4,.45);color:#fff}65%,100%{background:var(--o1);color:#000}}
+@media (max-width:560px){.rb span:nth-child(3){display:none}.dok{position:static;display:inline-block;margin:0 16px 14px}}
+/* site cursor (mouse only): ring trails the pointer, grows over links and buttons */
+.crs,.crd{display:none}
+@media (hover:hover) and (pointer:fine){.crs,.crd{display:block;position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%}
+.crs{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--o1);transition:width .25s,height .25s,margin .25s,background .25s,opacity .25s}
+.crs.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,106,43,.14)}.crs.out,.crd.out{opacity:0}
+.crd{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--o3)}}
 @keyframes aglow{from{box-shadow:0 0 40px rgba(255,106,43,.12)}to{box-shadow:0 0 90px rgba(255,106,43,.32)}}
 .lv{display:inline-block;margin-bottom:10px;padding:2px 11px;border-radius:999px;border:1px solid var(--ln);font-size:.7rem;color:var(--mu)}
 .tl.hi{grid-column:1/-1;border-color:rgba(255,106,43,.6);background:linear-gradient(135deg,rgba(255,106,43,.18),rgba(255,255,255,.03))}
@@ -201,7 +234,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 @keyframes dr1{to{transform:translate(12vw,10vh)}}@keyframes dr2{to{transform:translate(-14vw,-8vh)}}
 @media (max-width:860px){.pj{grid-template-columns:1fr}.prev{position:static;order:-1}.sheets{left:3%;width:42%}.big{right:6%}.pin{height:280vh}}
 @media (max-width:560px){.logo span{display:none}nav{justify-content:center}.wrap{padding:0 20px}section{padding:70px 0}.g{min-width:100%}.job{padding:22px}.sheets{width:46%}.reg{font-size:.82rem}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.w,.g,.rv{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important;scroll-behavior:auto}.w,.g,.rv{transform:none!important;filter:none!important}}
 
 .bim{--b:0;position:absolute;left:6%;bottom:6%;width:42%;height:84%;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(40,16,10,.92),rgba(14,6,4,.96));transform:translateY(calc((1 - var(--e))*30%))}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--mu)}
@@ -276,12 +309,21 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <aside class="prev" aria-live="polite"><svg id="pv" viewBox="0 0 200 120" fill="none" stroke="var(--o1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><h3 id="pt"></h3><p id="pr"></p><em>Line drawing for illustration, not the project’s actual model.</em></aside></div>
 </div></section>
 
-<section id="skills"><div class="wrap"><h2 class="rv">Skills and tools</h2><p class="lead rv">The software I use every day, and what I use it for.</p>
-<div class="auto rv" id="automation"><span class="bd" style="margin:0 0 14px;display:inline-block">Automation development</span>
+<section id="automation"><div class="wrap"><h2 class="rv">Automation development</h2><p class="lead rv">I build my own Revit add-in, so repetitive modeling work runs in one click.</p>
+<div class="auto rv">
 <h3>I build automation that speeds up BIM modeling</h3>
 <p>Repetitive Revit modeling steps become automated, so models are delivered faster and with fewer manual errors.</p>
+<div class="dw" role="img" aria-label="Animation: in Revit, the YUBIX add-in tab is opened, Run is clicked, and a repetitive task finishes in one click">
+<div class="dt"><i></i><i></i><i></i><span>Autodesk Revit · Project.rvt</span></div>
+<div class="rb"><span>Architecture</span><span>Systems</span><span>Annotate</span><span class="yx">YUBIX</span></div>
+<div class="dp"><span class="db">▶ Run automation</span><div class="pb"><b></b></div>
+<ul class="lg"><li>Model elements checked</li><li>Repetitive steps run by the add-in</li><li>Clean model, ready to share</li></ul></div>
+<span class="dok">✓ Done in 1 click</span><span class="cur"></span></div>
 <div class="flow"><div>Repetitive Revit task</div><i aria-hidden="true">→</i><div>Automation I develop</div><i aria-hidden="true">→</i><div>Faster, cleaner model</div></div>
-<div class="tg"><span>BIMLOGIQ Copilot</span><span>BirdTool</span><span>Workflow automation</span></div></div>
+<div class="dcta"><p><b>YUBIX</b> is my own Revit add-in. Want to see it working on your project?</p><a class="btn m" href="#contact">Ask me for a live demo</a></div></div>
+</div></section>
+
+<section id="skills" style="padding-top:20px"><div class="wrap"><h2 class="rv">Skills and tools</h2><p class="lead rv">The software I use every day, and what I use it for.</p>
 
 <p class="eb rv sub">Modeling disciplines</p>
 <div class="tools rv">
@@ -316,6 +358,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <div class="btns rv"><button class="btn m" id="callBtn" type="button">Call me</button><a class="btn cv" href="Yuvarajkumar_M_BIM_Modeler_CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/yuvarajkumar-m-06a14b242/" target="_blank" rel="noopener">LinkedIn</a></div>
 <p class="lead rv" style="margin:24px auto 0;font-size:.9rem">Kovilpatti, Tamil Nadu · Working in Chennai</p></div></section>
 </main>
+<span class="crs" aria-hidden="true"></span><span class="crd" aria-hidden="true"></span>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="modal" id="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="box">
 <button class="x" id="cx" type="button" aria-label="Close">×</button>
@@ -326,7 +369,8 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <footer>© 2026 Yuvarajkumar M. All rights reserved.</footer>
 <script>
 (function(){
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(s){return document.querySelector(s)},cl=function(v){return Math.max(0,Math.min(1,v))};
+// shortcut: JS effects (typing, counters, scroll build, number spin) ignore the OS reduced-motion setting because the owner wants phones to match desktop; CSS still drops movement and loops
+var rm=false,$=function(s){return document.querySelector(s)},cl=function(v){return Math.max(0,Math.min(1,v))};
 document.querySelectorAll('[data-k]').forEach(function(h){var i=0;h.innerHTML=h.dataset.k.split(' ').map(function(t){var em=t.charAt(0)==='*',x=t.replace(/\*/g,'');var s='<span class="w" style="--i:'+(i++)+'">'+x+'</span>';return em?'<em>'+s+'</em>':s}).join(' ')});
 var W=["Senior BIM Modeler","Electrical BIM Modeler","MEP Coordinator","Revit Specialist","Clash Detection Expert","BIM Automation Developer"],el=$('#typed'),w=0,c=0,d=false;
 if(rm)el.textContent=W[0];else(function t(){var s=W[w];el.textContent=s.slice(0,c);if(!d&&c===s.length){d=true;return setTimeout(t,1500)}if(d&&!c){d=false;w=(w+1)%W.length}c+=d?-1:1;setTimeout(t,d?45:90)})();
@@ -391,6 +435,10 @@ fetch(u,{method:'HEAD'}).then(function(r){if(!r.ok)throw 0;dl(u)}).catch(functio
 setTimeout(function(){$('#home').classList.add('me-on')},rm?0:900);
 // current job duration stays correct as months pass
 document.querySelectorAll('[data-from]').forEach(function(s){var f=s.dataset.from.split('-'),n=new Date(),m=(n.getFullYear()-f[0])*12+n.getMonth()+1-f[1],y=Math.floor(m/12),r=m%12;s.textContent=(y?y+(y>1?' yrs':' yr'):'')+(y&&r?' ':'')+(r?r+(r>1?' mos':' mo'):'')});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)(function(){var s=$('.crs'),d=$('.crd'),x=-99,y=-99,sx=-99,sy=-99;
+addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;d.style.transform='translate('+x+'px,'+y+'px)';s.classList.toggle('big',!!e.target.closest('a,button,.list li'))},{passive:true});
+document.addEventListener('mouseleave',function(){s.classList.add('out');d.classList.add('out')});document.addEventListener('mouseenter',function(){s.classList.remove('out');d.classList.remove('out')});
+(function f(){sx+=(x-sx)*.18;sy+=(y-sy)*.18;s.style.transform='translate('+sx+'px,'+sy+'px)';requestAnimationFrame(f)})()})();
 })();
 </script>
 </body>
