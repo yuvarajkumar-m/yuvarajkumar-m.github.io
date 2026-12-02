@@ -1,0 +1,5 @@
+# Keep private/duplicate files off the public site
+*.docx
+index.backup.html
+Yuvarajkumar_M_BIM_Modeler_CV (1).pdf
+.claude/
