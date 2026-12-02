@@ -185,6 +185,27 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 @media (max-width:860px){.pj{grid-template-columns:1fr}.prev{position:static;order:-1}.sheets{left:3%;width:42%}.big{right:6%}.pin{height:280vh}}
 @media (max-width:560px){.logo span{display:none}nav{justify-content:center}.wrap{padding:0 20px}section{padding:70px 0}.g{min-width:100%}.job{padding:22px}.sheets{width:46%}.reg{font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.w,.g,.rv{opacity:1;transform:none;filter:none}}
+
+.bim{--b:0;position:absolute;left:6%;bottom:6%;width:42%;height:84%;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(40,16,10,.92),rgba(14,6,4,.96));transform:translateY(calc((1 - var(--e))*30%))}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--mu)}
+.bh b{flex:none;padding:2px 10px;border-radius:999px;background:var(--o1);color:#000;font-weight:700;font-size:.74rem;font-variant-numeric:tabular-nums}
+#bsvg{flex:1;min-height:0;width:100%;border-radius:10px;background:#0b0504 linear-gradient(var(--ln) 1px,transparent 1px) 0 0/18px 18px}
+#bsvg .g{stroke:rgba(255,255,255,.35);stroke-width:.6;stroke-dasharray:.03 .03;opacity:clamp(0,calc(var(--b)*12),1)}
+#bsvg .s,#bsvg .e,#bsvg .h,#bsvg .p{stroke-dasharray:1 1}
+#bsvg .s{stroke:#fff;stroke-width:1;stroke-dashoffset:calc(1 - clamp(0,(var(--b) - .12)*5,1))}
+#bsvg .a{fill:rgba(255,176,112,.10);stroke:rgba(255,176,112,.45);stroke-width:.6;opacity:clamp(0,(var(--b) - .34)*7,1)}
+#bsvg .e{stroke:#ffb070;stroke-width:1.8;stroke-dashoffset:calc(1 - clamp(0,(var(--b) - .5)*6,1))}
+#bsvg .h{stroke:#7cc7ff;stroke-width:2.6;stroke-dashoffset:calc(1 - clamp(0,(var(--b) - .55)*6,1))}
+#bsvg .p{stroke:#6fe3a5;stroke-width:1.4;stroke-dashoffset:calc(1 - clamp(0,(var(--b) - .6)*6,1))}
+#bsvg .c{stroke:#ff3b30;stroke-width:1.6;opacity:clamp(0,(var(--b) - .7)*12,1);transition:stroke .4s}
+#bsvg .c circle{transform-box:fill-box;transform-origin:center;animation:cp 1.2s ease-in-out infinite}
+#bsvg.ok .c{stroke:#34c759}#bsvg.ok .c circle{animation:none}
+#bsvg .ct{fill:#ff3b30;stroke:#0b0504;stroke-width:3px;paint-order:stroke;font:600 8px 'DM Sans',sans-serif}#bsvg.ok .ct{fill:#34c759}
+@keyframes cp{50%{transform:scale(1.35)}}
+.bl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.66rem;color:var(--mu)}.bl i{font-style:normal;display:flex;align-items:center;gap:5px}.bl i::before{content:"";width:12px;height:2px;border-radius:2px;background:var(--c)}
+@media (max-width:860px){.bim{left:4%;width:50%;height:auto;bottom:6%;padding:10px}#bsvg{flex:none;height:auto;aspect-ratio:24/25}.big{max-width:42%}}
+@media (max-width:560px){.bl{display:none}.bh{flex-direction:column;align-items:flex-start;font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){#bsvg .c circle{animation:none}}
 </style>
 </head>
 <body>
@@ -213,7 +234,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 </div></section>
 
 <section class="pin" id="reach"><div class="sk"><div class="pill" id="pill"><span class="tag">Projects</span>
-<div class="sheets"><div class="sh" style="--i:0"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 100q90-30 180-70M10 112q90-30 180-70M40 92v14M80 78v14M120 62v14M160 46v14M60 40h60v22H60z"/></svg><b>MTR Railway Stations</b><span>Hong Kong · Railway stations</span><em class="lb">MTR Stations</em></div><div class="sh" style="--i:1"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 100q45-50 90-10t90-20M10 112h180"/><circle cx="55" cy="62" r="10"/><circle cx="140" cy="58" r="12"/><path d="M55 72v18M140 70v20"/></svg><b>Jubail Island</b><span>Abu Dhabi</span><em class="lb">Jubail Island</em></div><div class="sh" style="--i:2"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 100q45-50 90-10t90-20M10 112h180"/><circle cx="55" cy="62" r="10"/><circle cx="140" cy="58" r="12"/><path d="M55 72v18M140 70v20"/></svg><b>King Salman Park</b><span>Saudi Arabia · Park</span><em class="lb">King Salman Park</em></div><div class="sh" style="--i:3"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 85q75-60 150 0q-75 30-150 0M45 85v14M155 85v14M25 105h150"/><ellipse cx="100" cy="85" rx="40" ry="8"/></svg><b>Kai Tak Sports Park</b><span>Hong Kong · Sports park</span><em class="lb">Kai Tak Sports Park</em></div><div class="sh" style="--i:4"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 45h50v25H35zM100 45h50v25h-50zM35 78h50v25H35zM100 78h50v25h-50zM45 55h30M45 88h30M110 55h30M110 88h30"/></svg><b>Google Headquarters Data Centre</b><span>USA · Data centre</span><em class="lb">Google Data Centre</em></div><div class="sh" style="--i:5"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 90q80-70 160 0M20 90h160M45 90V74M80 90V58M120 90V58M155 90V74M10 105h180"/></svg><b>Red Sea International Airport</b><span>Saudi Arabia · Airport</span><em class="lb">Red Sea Airport</em></div><div class="sh" style="--i:6"><svg viewBox="0 0 200 120" fill="none" stroke="#ff6a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 105V45h28v60M82 105V28h30v77M116 105V55h34v60M50 62h28M50 80h28M82 48h30M82 68h30M82 88h30M116 75h34M20 105h160"/></svg><b>King Abdullah Financial District (KAFD)</b><span>Saudi Arabia · Financial district</span><em class="lb">KAFD</em></div></div>
+<div class="bim" aria-label="Animation: a building model assembled discipline by discipline, from grids to LOD 500"><div class="bh"><span id="bst">Grids &amp; levels</span><b id="blod">LOD 100</b></div><svg id="bsvg" viewBox="40 0 240 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div class="bl"><i style="--c:#fff">Structure</i><i style="--c:#ffb070">Electrical</i><i style="--c:#7cc7ff">HVAC</i><i style="--c:#6fe3a5">Plumbing</i></div></div>
 <div class="big"><b id="num">0</b><span>projects modeled since 2022</span>
 <ul class="reg" id="reg"><li>Hong Kong<small>8</small></li><li>Saudi Arabia<small>5</small></li><li>Abu Dhabi<small>1</small></li><li>USA<small>1</small></li></ul>
 <p class="sc">Sectors delivered</p><div class="sec"><span>Airports</span><span>Data centres</span><span>Sports parks</span><span>Railway stations</span><span>Cultural centres</span><span>Water treatment</span></div>
@@ -295,9 +316,26 @@ if(rm)el.textContent=W[0];else(function t(){var s=W[w];el.textContent=s.slice(0,
 function count(n){var to=parseFloat(n.dataset.n),sf=n.dataset.s||'',dec=String(to).indexOf('.')>-1;if(rm){n.textContent=to+sf;return}var k=0,iv=setInterval(function(){k+=.04;var v=to*(1-Math.pow(1-Math.min(k,1),3));n.textContent=(dec?v.toFixed(1):Math.round(v))+sf;if(k>=1)clearInterval(iv)},40)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('go');if(e.target.id==='intro')setTimeout(function(){e.target.querySelectorAll('[data-n]').forEach(count)},1500);io.unobserve(e.target)})},{threshold:.15});
 document.querySelectorAll('.rv,[data-k],#intro').forEach(function(n){io.observe(n)});
+
+// --- BIM build: isometric model generated once, then revealed by scroll (--b) ---
+var bsvg=$('#bsvg'),bst=$('#bst'),blod=$('#blod'),bLast=-1;
+(function(){var S=14,o=[148,140];function q(x,y,z){return (o[0]+(x-y)*S*.866).toFixed(1)+','+(o[1]+(x+y)*S*.5-z*S).toFixed(1)}
+function ln(c,pts){return '<polyline class="'+c+'" pathLength="1" points="'+pts.map(function(a){return q(a[0],a[1],a[2])}).join(' ')+'"/>'}
+var s='',X=[0,4,8],Y=[0,3,6],Z=[3,6,9],k;
+for(k=0;k<=8;k+=2)s+=ln('g',[[k,-.8,0],[k,6.8,0]]);for(k=0;k<=6;k+=1.5)s+=ln('g',[[-.8,k,0],[8.8,k,0]]);
+X.forEach(function(x){Y.forEach(function(y){s+=ln('s',[[x,y,0],[x,y,9]])})});
+Z.forEach(function(z){s+=ln('s',[[0,0,z],[8,0,z],[8,6,z],[0,6,z],[0,0,z]])});
+[0,3,6].forEach(function(z){s+='<polygon class="a" points="'+[[8,0,z+.3],[8,6,z+.3],[8,6,z+2.6],[8,0,z+2.6]].map(function(a){return q(a[0],a[1],a[2])}).join(' ')+'"/>';
+s+='<polygon class="a" points="'+[[0,6,z+.3],[8,6,z+.3],[8,6,z+2.6],[0,6,z+2.6]].map(function(a){return q(a[0],a[1],a[2])}).join(' ')+'"/>';
+s+=ln('e',[[.5,1,z+2.5],[7.5,1,z+2.5],[7.5,5,z+2.5]]);s+=ln('h',[[.5,3,z+2.2],[7.5,3,z+2.2]]);s+=ln('p',[[1,5,z+2],[6.5,5,z+2]])});
+s+=ln('p',[[1,5,0],[1,5,9]]);
+s+='<g class="c"><circle cx="'+q(4,3,5.2).split(',')[0]+'" cy="'+q(4,3,5.2).split(',')[1]+'" r="7"/><text class="ct" id="bct" x="'+(+q(4,3,5.2).split(',')[0]+10)+'" y="'+(+q(4,3,5.2).split(',')[1]-8)+'">Duct vs column</text></g>';
+bsvg.innerHTML=s})();
+var BS=[[0,'Grids & levels','LOD 100'],[.12,'Structure: columns & slabs','LOD 200'],[.34,'Architecture: facade','LOD 300'],[.5,'MEP: electrical, HVAC, plumbing','LOD 350'],[.7,'Clash detection in Navisworks','LOD 400'],[.86,'Clash resolved, model coordinated','LOD 500']];
+function bim(b){bsvg.parentNode.style.setProperty('--b',b);var i=0;while(i<BS.length-1&&b>=BS[i+1][0])i++;if(i===bLast)return;bLast=i;bst.textContent=BS[i][1];blod.textContent=BS[i][2];var ok=i===BS.length-1;bsvg.classList.toggle('ok',ok);$('#bct').textContent=ok?'Resolved':'Duct vs column'}
 var pin=$('#reach'),pill=$('#pill'),num=$('#num'),lis=document.querySelectorAll('#reg li'),tk=false;
 function upd(){tk=false;var r=pin.getBoundingClientRect(),p=rm?1:cl(-r.top/(r.height-innerHeight)),e=cl(p/.42),f=cl((p-.18)/.4),n=cl((p-.3)/.4),ix=Math.min(3,Math.floor(cl((p-.45)/.5)*4));
-pill.style.setProperty('--e',e);pill.style.setProperty('--f',f);num.textContent=Math.round(15*n);lis.forEach(function(l,i){l.classList.toggle('on',i===ix&&p>.45||(rm&&true))})}
+pill.style.setProperty('--e',e);pill.style.setProperty('--f',f);bim(rm?1:cl((p-.08)/.8));num.textContent=Math.round(15*n);lis.forEach(function(l,i){l.classList.toggle('on',i===ix&&p>.45||(rm&&true))})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 var P=[["King Abdullah Financial District (KAFD)","Saudi Arabia","t"],["Red Sea International Airport","Saudi Arabia","a"],["In Playground Park","Saudi Arabia","k"],["King Salman Park","Saudi Arabia","k"],["Riyadh City Police Station Headquarters","Saudi Arabia","t"],["Google Headquarters Data Centre","USA","d"],["Jubail Island","Abu Dhabi","k"],["6/WSD/21 Water Sewage Treatment Plant","Hong Kong","w"],["SS L505 Correctional Services Academy Gymnasium","Hong Kong","s"],["Kai Tak Sports Park Limited (KTSPL)","Hong Kong","s"],["SS K517 Yau Ma Tei Theatre Phase II","Hong Kong","c"],["SS F509 Customs and Excise Departmental Quarters","Hong Kong","t"],["SS L509 New Territories East Cultural Centre","Hong Kong","c"],["SOGO Twin Towers","Hong Kong","t"],["MTR Railway Stations","Hong Kong","r"]];
 var A={t:'<path d="M50 105V45h28v60M82 105V28h30v77M116 105V55h34v60M50 62h28M50 80h28M82 48h30M82 68h30M82 88h30M116 75h34M20 105h160"/>',a:'<path d="M20 90q80-70 160 0M20 90h160M45 90V74M80 90V58M120 90V58M155 90V74M10 105h180"/>',d:'<path d="M35 45h50v25H35zM100 45h50v25h-50zM35 78h50v25H35zM100 78h50v25h-50zM45 55h30M45 88h30M110 55h30M110 88h30"/>',s:'<path d="M25 85q75-60 150 0q-75 30-150 0M45 85v14M155 85v14M25 105h150"/><ellipse cx="100" cy="85" rx="40" ry="8"/>',c:'<path d="M35 55l65-25 65 25zM45 55v50M75 55v50M105 55v50M135 55v50M30 105h140"/>',w:'<path d="M30 105h140M45 105V70h35v35M100 105V60h30v45M45 52a17 6 0 0 1 35 0M100 45a15 6 0 0 1 30 0M80 85h20M130 85h30v20"/>',r:'<path d="M10 100q90-30 180-70M10 112q90-30 180-70M40 92v14M80 78v14M120 62v14M160 46v14M60 40h60v22H60z"/>',k:'<path d="M10 100q45-50 90-10t90-20M10 112h180"/><circle cx="55" cy="62" r="10"/><circle cx="140" cy="58" r="12"/><path d="M55 72v18M140 70v20"/>'};
