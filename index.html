@@ -139,7 +139,24 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 .hint{margin:0 0 10px;color:var(--o3);font-size:.84rem;min-height:1.2em}.act{margin-top:8px;display:flex;flex-wrap:wrap;gap:10px}.act .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .res{text-align:left}.res p{margin:0 0 14px;color:var(--mu)}
 .nm{display:block;font-weight:500;font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:-.02em;margin:0 0 16px;user-select:all}
-.res .btns{margin-top:0;justify-content:flex-start}
+.res .btns{margin-top:0;justify-content:flex-start;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.res.show .btns{opacity:1;transform:none}
+.okb{display:flex;align-items:center;gap:14px;margin:0 0 14px}.okb p{margin:0}
+.oki{position:relative;flex:none;width:44px;height:44px}.oki svg{display:block;width:44px;height:44px;fill:none;stroke:#34c759;stroke-linecap:round;stroke-linejoin:round}
+.oki circle{stroke-width:3;fill:rgba(52,199,89,.12);stroke-dasharray:126;stroke-dashoffset:126;animation:okd .5s ease-out forwards}
+.oki path{stroke-width:3.5;stroke-dasharray:30;stroke-dashoffset:30;animation:okd .35s .45s ease-out forwards}
+.oki::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #34c759;opacity:0;animation:okr .9s .55s ease-out}
+.oki i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--o1);opacity:0;animation:okp .8s .6s ease-out}
+.oki i:nth-child(odd){background:#34c759}
+@keyframes okd{to{stroke-dashoffset:0}}
+@keyframes okr{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes okp{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-36px)}}
+.nm .d{display:inline-block;min-width:.58em;text-align:center;font-variant-numeric:tabular-nums}
+.nm .d.set{animation:dpop .32s ease-out}
+.nm.done{animation:nglow 1.3s ease-out}
+@keyframes dpop{50%{transform:translateY(-5px) scale(1.18);color:var(--o3)}}
+@keyframes nglow{40%{text-shadow:0 0 26px rgba(255,106,43,.95);color:var(--o3)}}
+.btn.cpok{background:#34c759;border-color:#34c759;color:#000;animation:dpop .32s ease-out}
+@media (prefers-reduced-motion:reduce){.oki *,.oki::after,.nm *,.nm{animation:none!important;stroke-dashoffset:0!important}}
 .tsum{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.tsum div{flex:1 1 150px;padding:14px 18px;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(14px)}.tsum strong{display:block;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}.tsum span{color:var(--mu);font-size:.78rem}
 .dur{margin-left:10px;padding:1px 10px;border:1px solid var(--ln);border-radius:999px;color:var(--mu);font-size:.72rem;white-space:nowrap}
 .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tg span{padding:4px 13px;border:1px solid var(--ln);border-radius:999px;background:var(--gl);font-size:.78rem;color:var(--mu)}
@@ -346,16 +363,20 @@ R.forEach(function(r){var b=document.createElement('button');b.className='tab';b
 
 var cm=$('#cm'),hint=$('#hint'),qsEl=$('#qs'),cc=$('#cfm'),res=$('#res'),act=$('#act'),last=null;
 var Q=[["What are you hiring for?",["Electrical BIM","MEP coordination","Architectural modeling","Scan to BIM","Full-time role","Not sure yet"]],["What level of detail does the model need?",["LOD 300","LOD 400","LOD 500","Need advice"]],["When would you like to start?",["This week","This month","Within 3 months","Just exploring"]]],ans=[];
-function openM(){last=document.activeElement;ans=[];res.hidden=true;res.innerHTML='';act.hidden=false;cc.disabled=false;hint.hidden=false;hint.textContent='Pick one answer for each question: 0 of 3 answered.';qsEl.hidden=false;qsEl.innerHTML='';
+function openM(){last=document.activeElement;$('#cmT').textContent='Three quick questions, then my number.';ans=[];res.hidden=true;res.innerHTML='';act.hidden=false;cc.disabled=false;hint.hidden=false;hint.textContent='Pick one answer for each question: 0 of 3 answered.';qsEl.hidden=false;qsEl.innerHTML='';
 Q.forEach(function(q,qi){var f=document.createElement('fieldset');f.className='q';var l=document.createElement('legend');l.textContent=q[0];f.appendChild(l);var d=document.createElement('div');d.className='ops';
 q[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='op';b.textContent=o;b.setAttribute('aria-pressed','false');b.onclick=function(){d.querySelectorAll('.op').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ans[qi]=o;var n=ans.filter(Boolean).length;hint.textContent=n<Q.length?'Pick one answer for each question: '+n+' of '+Q.length+' answered.':'All set. Tap confirm.'};d.appendChild(b)});f.appendChild(d);qsEl.appendChild(f)});
 cm.hidden=false;document.body.style.overflow='hidden';$('#cx').focus()}
 function closeM(){cm.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-function showNum(){var n=['+91','98940','18492'],txt=n[0]+' '+n[1]+' '+n[2],href='tel:'+n.join('');qsEl.hidden=true;act.hidden=true;hint.hidden=true;res.hidden=false;
+function showNum(){var n=['+91','98940','18492'],txt=n[0]+' '+n[1]+' '+n[2],href='tel:'+n.join('');qsEl.hidden=true;act.hidden=true;hint.hidden=true;res.hidden=false;$('#cmT').textContent='Let’s talk.';
 var got=ans.filter(Boolean).map(function(a){return '<strong style="color:var(--tx);font-weight:500">'+a+'</strong>'});
-res.innerHTML='<p>'+(got.length?'Thanks! Noted: '+got.join(', ')+'. ':'')+'Here is my number.</p><span class="nm" id="nm"></span><div class="btns"><a class="btn m" id="tl" href="#">Call now</a><button class="btn" id="cp" type="button">Copy number</button></div>';
-$('#nm').textContent=txt;$('#tl').setAttribute('href',href);
-$('#cp').onclick=function(){var b=this;try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},function(){sel()})}catch(e){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('#nm'));var g=getSelection();g.removeAllRanges();g.addRange(r)}}}
+res.innerHTML='<div class="okb"><span class="oki" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><path d="M13 22.5l6 6 12-13"/></svg>'+[0,45,90,135,180,225,270,315].map(function(a){return '<i style="--a:'+a+'deg"></i>'}).join('')+'</span><p>'+(got.length?'Thanks! Noted: '+got.join(', ')+'. ':'')+'Here is my number.</p></div><span class="nm" id="nm" aria-label="'+txt+'"></span><div class="btns"><a class="btn m" id="tl" href="#">Call now</a><button class="btn" id="cp" type="button">Copy number</button></div>';
+$('#tl').setAttribute('href',href);
+// slot-machine reveal: each digit spins through random numbers, then locks in, left to right
+var nm=$('#nm');nm.innerHTML=txt.split('').map(function(ch){return '<span class="d">'+(/\d/.test(ch)&&!rm?Math.floor(Math.random()*10):ch)+'</span>'}).join('');
+var ds=nm.querySelectorAll('.d'),k=0;function fin(){nm.classList.add('done');res.classList.add('show')}
+if(rm)fin();else ds.forEach(function(d,i){var ch=txt.charAt(i);if(!/\d/.test(ch))return;var t=setInterval(function(){d.textContent=Math.floor(Math.random()*10)},50);setTimeout(function(){clearInterval(t);d.textContent=ch;d.classList.add('set');if(++k===txt.replace(/\D/g,'').length)fin()},650+i*70)});
+$('#cp').onclick=function(){var b=this;function ok(){b.textContent='Copied ✓';b.classList.add('cpok')}try{navigator.clipboard.writeText(txt).then(ok,function(){sel()})}catch(e){sel()}function sel(){var r=document.createRange();r.selectNodeContents(nm);var g=getSelection();g.removeAllRanges();g.addRange(r)}}}
 $('#callBtn').onclick=openM;$('#skip').onclick=showNum;$('#cx').onclick=closeM;cc.onclick=function(){if(ans.filter(Boolean).length<Q.length){hint.textContent='Please answer all 3 questions first.';var f=qsEl.querySelectorAll('.q');for(var i=0;i<Q.length;i++){if(!ans[i]){f[i].scrollIntoView({block:'center'});break}}return}showNum()};
 cm.addEventListener('click',function(e){if(e.target===cm)closeM()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!cm.hidden)closeM()});
