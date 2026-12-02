@@ -279,7 +279,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <div class="g" style="--d:1"><h3>Projects</h3><small>Across 4 regions</small><strong data-n="15">0</strong></div>
 <div class="g" style="--d:2"><h3>Standard</h3><small>Level of development</small><strong>LOD 300–500</strong></div>
 </div>
-<div class="btns"><a class="btn m" href="#projects">View projects</a><a class="btn" href="#contact">Hire me</a><a class="btn cv" href="Yuvarajkumar_M_BIM_Modeler_CV.pdf" download>Download CV</a></div>
+<div class="btns"><a class="btn m" href="#projects">View projects</a><a class="btn" href="#contact">Hire me</a><a class="btn cv" data-goatcounter-click="cv-download" data-goatcounter-title="CV download" href="Yuvarajkumar_M_BIM_Modeler_CV.pdf" download>Download CV</a></div>
 </div></section>
 
 <section class="pin" id="reach"><div class="sk"><div class="pill" id="pill"><span class="tag">Projects</span>
@@ -319,7 +319,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <ul class="lg"><li>Model elements checked</li><li>Repetitive steps run by the add-in</li><li>Clean model, ready to share</li></ul></div>
 <span class="dok">✓ Done in 1 click</span><span class="cur"></span></div>
 <div class="flow"><div>Repetitive Revit task</div><i aria-hidden="true">→</i><div>Automation I develop</div><i aria-hidden="true">→</i><div>Faster, cleaner model</div></div>
-<div class="dcta"><p><b>YUBIX</b> is my own Revit add-in. Want to see it working on your project?</p><a class="btn m" href="#contact">Ask me for a live demo</a></div></div>
+<div class="dcta"><p><b>YUBIX</b> is my own Revit add-in. Want to see it working on your project?</p><a class="btn m" data-goatcounter-click="demo-request" data-goatcounter-title="Live demo click" href="#contact">Ask me for a live demo</a></div></div>
 </div></section>
 
 <section id="skills" style="padding-top:20px"><div class="wrap"><h2 class="rv">Skills and tools</h2><p class="lead rv">The software I use every day, and what I use it for.</p>
@@ -354,7 +354,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);text-align:center;padding:
 <section class="cta" id="contact"><svg class="crystal" viewBox="-100 -100 200 200" fill="none" aria-hidden="true"><g class="a" stroke="url(#cg)" stroke-width=".7"><polygon points="0,-95 95,0 0,95 -95,0"/></g><g class="b" stroke="url(#cg)" stroke-width=".8"><rect x="-62" y="-62" width="124" height="124"/></g><g class="c" stroke="url(#cg)" stroke-width=".9"><polygon points="0,-50 50,0 0,50 -50,0"/></g><g class="d"><circle r="26" fill="url(#cc)"/></g></svg>
 <div class="wrap"><h2 class="rv" data-k="Can you build it *right*? Let’s talk."></h2><p class="lead rv">Hiring for a BIM role, or need a modeler for an electrical, MEP or architecture project? Email me or download my CV.</p>
 <a class="mail rv" href="mailto:yuvarajkumar032@gmail.com">yuvarajkumar032@gmail.com</a>
-<div class="btns rv"><button class="btn m" id="callBtn" type="button">Call me</button><a class="btn cv" href="Yuvarajkumar_M_BIM_Modeler_CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/yuvarajkumar-m-06a14b242/" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="btns rv"><button class="btn m" id="callBtn" type="button">Call me</button><a class="btn cv" data-goatcounter-click="cv-download" data-goatcounter-title="CV download" href="Yuvarajkumar_M_BIM_Modeler_CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/yuvarajkumar-m-06a14b242/" target="_blank" rel="noopener">LinkedIn</a></div>
 <p class="lead rv" style="margin:24px auto 0;font-size:.9rem">Kovilpatti, Tamil Nadu · Working in Chennai</p></div></section>
 </main>
 <span class="crs" aria-hidden="true"></span><span class="crd" aria-hidden="true"></span>
@@ -411,7 +411,7 @@ Q.forEach(function(q,qi){var f=document.createElement('fieldset');f.className='q
 q[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='op';b.textContent=o;b.setAttribute('aria-pressed','false');b.onclick=function(){d.querySelectorAll('.op').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ans[qi]=o;var n=ans.filter(Boolean).length;hint.textContent=n<Q.length?'Pick one answer for each question: '+n+' of '+Q.length+' answered.':'All set. Tap confirm.'};d.appendChild(b)});f.appendChild(d);qsEl.appendChild(f)});
 cm.hidden=false;document.body.style.overflow='hidden';$('#cx').focus()}
 function closeM(){cm.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-function showNum(){var n=['+91','98940','18492'],txt=n[0]+' '+n[1]+' '+n[2],href='tel:'+n.join('');qsEl.hidden=true;act.hidden=true;hint.hidden=true;res.hidden=false;$('#cmT').textContent='Let’s talk.';
+function showNum(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'number-reveal',title:'Phone number shown',event:true});var n=['+91','98940','18492'],txt=n[0]+' '+n[1]+' '+n[2],href='tel:'+n.join('');qsEl.hidden=true;act.hidden=true;hint.hidden=true;res.hidden=false;$('#cmT').textContent='Let’s talk.';
 var got=ans.filter(Boolean).map(function(a){return '<strong style="color:var(--tx);font-weight:500">'+a+'</strong>'});
 res.innerHTML='<div class="okb"><span class="oki" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><path d="M13 22.5l6 6 12-13"/></svg>'+[0,45,90,135,180,225,270,315].map(function(a){return '<i style="--a:'+a+'deg"></i>'}).join('')+'</span><p>'+(got.length?'Thanks! Noted: '+got.join(', ')+'. ':'')+'Here is my number.</p></div><span class="nm" id="nm" aria-label="'+txt+'"></span><div class="btns"><a class="btn m" id="tl" href="#">Call now</a><button class="btn" id="cp" type="button">Copy number</button></div>';
 $('#tl').setAttribute('href',href);
@@ -441,5 +441,6 @@ document.addEventListener('mouseleave',function(){s.classList.add('out');d.class
 (function f(){sx+=(x-sx)*.18;sy+=(y-sy)*.18;s.style.transform='translate('+sx+'px,'+sy+'px)';requestAnimationFrame(f)})()})();
 })();
 </script>
+<script data-goatcounter="https://yuvarajkumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
